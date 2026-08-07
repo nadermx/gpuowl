@@ -63,3 +63,24 @@ This project therefore does not make the 1B test cheap (~230 GPU-days on a
 GH200-class part); it makes it POSSIBLE, which no production engine can do
 today. Dev hardware: RTX 5080 Laptop (OpenCL); validation hardware: rented
 GH200 as needed.
+
+## Route B (added 2026-08-07): aevum-engine PFA21 NTT
+
+A second engine route, substantially pre-specified by the fast-forward audit
+bundle (eff workspace `artifacts/fastforward-20260807/`):
+
+- Target: `cherubrock-seb/aevum-engine` (paired M31/M61 exact NTT, PFA3/9
+  already implemented). Its fail-closed source gate RECOGNIZES the current
+  upstream layout; PFA21/PFA33 not yet present.
+- Shape for p=3,321,928,171: `pfa21:1:4K:21:512` = 88,080,384 words at
+  37.71 bpw — 34.4% fewer words than the stock 2^27 power-of-two plan.
+- Already written, in the bundle: exact host oracle for radix-21/33 roots +
+  Good-Thomas permutations in both fields (PASS), a generated correctness-first
+  OpenCL odd-axis fragment, 20 exact-answer device vectors for bring-up, and a
+  line-anchored patch map (docs/AEVUM_PFA21_PATCH_MAP.md).
+- Still required (per the bundle's own warning): layout integration, exact
+  carry/coefficient bounds, word-exact differential tests, error injection,
+  and real benchmarks. The 38.95 bpw figure is a coarse public screen only.
+
+Route A (gpuowl FP64 composite middle) and Route B are independent; B has more
+prior art but a different codebase. Evaluate B first — less new kernel math.
